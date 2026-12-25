@@ -1,0 +1,25 @@
+name: freeeeeeeeeapi
+
+services:
+  freeeeeeeeeapi:
+    image: freeeeeeeeeapi:3.2.6-fnos1
+    container_name: freeeeeeeeeapi
+    init: true
+    restart: unless-stopped
+    pull_policy: never
+    environment:
+      OFM_HOME: /data
+      OFM_INITIAL_MANAGEMENT_KEY: "${wizard_admin_password}"
+      OFM_LAN_ADMIN_HOSTS: "${wizard_admin_hosts}"
+      TZ: "${TRIM_SYS_TIMEZONE}"
+    ports:
+      - "${wizard_bind_ip}:18900:18900"
+      - "${wizard_bind_ip}:18901:18901"
+    volumes:
+      - "${TRIM_PKGVAR}:/data"
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

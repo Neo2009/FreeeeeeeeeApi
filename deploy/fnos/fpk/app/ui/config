@@ -1,0 +1,16 @@
+{
+  ".url": {
+    "freeeeeeeeeapi.main": {
+      "title": "福瑞免费API",
+      "icon": "images/icon_{0}.png",
+      "type": "url",
+      "protocol": "http",
+      "port": "18900",
+      "url": "/",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "freeeeeeeeeapi-standalone",
+  "version": "3.2.6",
+  "private": true,
+  "type": "module",
+  "description": "FreeeeeeeeeApi（福瑞免费API）独立本地服务与 fnOS 局域网网关",
+  "main": "./service.mjs",
+  "exports": {
+    ".": "./service.mjs"
+  },
+  "scripts": {
+    "start": "node cli.mjs",
+    "build": "node ../../scripts/build-standalone-ui.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "@radix-ui/react-slot": "1.4.0",
+    "@tailwindcss/vite": "4.3.3",
+    "@tanstack/react-virtual": "3.14.13",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "clsx": "2.1.1",
+    "esbuild": "0.25.9",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "tailwind-merge": "3.3.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.2",
+    "vite": "7.3.7"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "license": "MIT"
+}

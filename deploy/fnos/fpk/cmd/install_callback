@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+
+fail () {
+  printf '%s\n' "$1" > "${TRIM_TEMP_LOGFILE:-/tmp/ofm-fpk-install.log}"
+  exit 1
+}
+
+image="freeeeeeeeeapi:3.2.6-fnos1"
+archive="${TRIM_APPDEST:-}/docker/freeeeeeeeeapi-image.tar.gz"
+if [ ! -f "$archive" ]; then
+  fail "安装包缺少 FreeeeeeeeeApi 镜像文件：$archive"
+fi
+if ! docker load -i "$archive" >> "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>&1; then
+  fail "无法导入 FreeeeeeeeeApi 容器镜像，请检查 Docker 服务和安装包日志。"
+fi
+if ! docker image inspect "$image" >/dev/null 2>&1; then
+  fail "FreeeeeeeeeApi 容器镜像导入后仍未找到：$image"
+fi
+exit 0

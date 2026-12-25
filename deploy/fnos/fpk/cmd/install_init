@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+
+fail () {
+  printf '%s\n' "$1" > "${TRIM_TEMP_LOGFILE:-/tmp/ofm-fpk-install.log}"
+  exit 1
+}
+
+password="${wizard_admin_password:-}"
+bind_ip="${wizard_bind_ip:-}"
+
+if [ "${#password}" -lt 12 ] || [ "${#password}" -gt 128 ]; then
+  fail "管理密码需为 12–128 个字符。"
+fi
+if ! printf '%s' "$password" | grep -q '[^[:space:]]'; then
+  fail "管理密码不能全部为空白字符。"
+fi
+if [ "$bind_ip" != "0.0.0.0" ] && ! [[ "$bind_ip" =~ ^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)[0-9.]+$ ]]; then
+  fail "监听地址只能是 0.0.0.0 或私有局域网 IPv4 地址。"
+fi
+exit 0

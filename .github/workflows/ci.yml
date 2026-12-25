@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install standalone build dependencies
+        run: npm ci --prefix packages/standalone --ignore-scripts
+      - name: Typecheck standalone UI
+        run: npm run typecheck:standalone
+      - name: Trust fence
+        run: node scripts/trust-test.mjs
+      - name: fnOS LAN admin
+        run: node scripts/fnos-lan-admin-test.mjs
+      - name: Standalone regressions
+        run: |
+          node scripts/standalone-lan-test.mjs
+          node scripts/standalone-management-test.mjs
+          node scripts/standalone-test.mjs
+          node scripts/standalone-frontend-test.mjs
+          node scripts/standalone-management-transport-test.mjs
+      - name: Frontend build determinism
+        run: node scripts/build-standalone-ui.mjs --check

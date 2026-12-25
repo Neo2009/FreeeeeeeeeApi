@@ -1,0 +1,41 @@
+[
+  {
+    "stepTitle": "管理员登录",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "请为福瑞免费API（FreeeeeeeeeApi）单独设置管理密码，不要复用飞牛登录密码。安装完成后，可从飞牛桌面入口在浏览器打开管理页。"
+      },
+      {
+        "type": "password",
+        "field": "wizard_admin_password",
+        "label": "管理密码（至少 12 个字符）",
+        "rules": [
+          { "required": true, "message": "请输入管理密码" },
+          { "pattern": "^.{12,128}$", "message": "管理密码需为 12–128 个字符" }
+        ]
+      }
+    ]
+  },
+  {
+    "stepTitle": "网络",
+    "items": [
+      {
+        "type": "text",
+        "field": "wizard_bind_ip",
+        "label": "监听 IPv4 地址（推荐填飞牛局域网 IP）",
+        "initValue": "0.0.0.0",
+        "rules": [
+          { "required": true, "message": "请输入监听地址" },
+          { "pattern": "^[0-9.]+$", "message": "请输入 IPv4 地址，例如 192.168.1.50 或 0.0.0.0" }
+        ]
+      },
+      {
+        "type": "text",
+        "field": "wizard_admin_hosts",
+        "label": "额外的管理域名（可选，逗号分隔；用 IP 访问时留空）",
+        "initValue": ""
+      }
+    ]
+  }
+]

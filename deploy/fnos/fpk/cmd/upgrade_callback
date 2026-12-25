@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+
+fail () {
+  printf '%s\n' "$1" > "${TRIM_TEMP_LOGFILE:-/tmp/ofm-fpk-upgrade.log}"
+  exit 1
+}
+
+archive="${TRIM_APPDEST:-}/docker/freeeeeeeeeapi-image.tar.gz"
+if [ ! -f "$archive" ]; then
+  fail "升级包缺少 FreeeeeeeeeApi 镜像文件：$archive"
+fi
+if ! docker load -i "$archive" >> "${TRIM_TEMP_LOGFILE:-/dev/null}" 2>&1; then
+  fail "无法导入升级后的 FreeeeeeeeeApi 容器镜像。"
+fi
+if ! docker image inspect "freeeeeeeeeapi:3.2.6-fnos1" >/dev/null 2>&1; then
+  fail "升级后的 FreeeeeeeeeApi 镜像未能载入。"
+fi
+exit 0

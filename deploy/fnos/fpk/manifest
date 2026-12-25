@@ -1,0 +1,16 @@
+appname=freeeeeeeeeapi
+version=3.2.6-1
+display_name=福瑞免费API
+desc=FreeeeeeeeeApi（福瑞免费API）是 Our Free Model 的飞牛 fnOS 发行版：打开应用进入浏览器管理页，局域网设备用一把共享 LAN Key 调用 OpenAI 兼容接口。
+source=thirdparty
+platform=x86
+maintainer=Neo2009
+maintainer_url=https://github.com/Neo2009/FreeeeeeeeeApi
+distributor=Neo2009
+os_min_version=1.2.1200
+desktop_uidir=ui
+desktop_applaunchname=freeeeeeeeeapi.main
+service_port=18900,18901
+checkport=true
+ctl_stop=true
+disable_authorization_path=true

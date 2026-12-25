@@ -1,0 +1,6 @@
+#!/bin/bash
+
+if docker inspect -f '{{.State.Running}}' freeeeeeeeeapi 2>/dev/null | grep -q '^true$'; then
+  exit 0
+fi
+exit 3

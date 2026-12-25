@@ -1,0 +1,34 @@
+name: freeeeeeeeeapi
+
+services:
+  freeeeeeeeeapi:
+    image: freeeeeeeeeapi:3.2.6-fnos1
+    build:
+      context: ../..
+      dockerfile: deploy/fnos/Dockerfile
+    container_name: freeeeeeeeeapi
+    init: true
+    restart: unless-stopped
+    environment:
+      # 内部变量沿用上游 OFM_ 命名，避免破坏升级与数据兼容。
+      OFM_HOME: /data
+      OFM_INITIAL_MANAGEMENT_KEY: ${FAPI_ADMIN_PASSWORD:?Set FAPI_ADMIN_PASSWORD in deploy/fnos/.env}
+      OFM_LAN_ADMIN_HOSTS: ${FAPI_LAN_ADMIN_HOSTS:-}
+      TZ: ${TZ:-Asia/Shanghai}
+    ports:
+      # 浏览器管理页。建议只绑定飞牛局域网 IP，绝不要发布到公网。
+      - "${FAPI_ADMIN_BIND_IP:-0.0.0.0}:18900:18900"
+      # 共享 LAN Key 的推理入口。
+      - "${FAPI_LAN_BIND_IP:-0.0.0.0}:18901:18901"
+    volumes:
+      - fapi-data:/data
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  fapi-data:
+    name: freeeeeeeeeapi-data
