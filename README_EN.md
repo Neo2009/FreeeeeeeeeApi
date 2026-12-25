@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/banner.png" alt="FreeeeeeeeeApi / 福瑞免费API" width="100%">
+  <img src="docs/assets/cover.png" alt="FreeeeeeeeeApi / 福瑞免费API" width="100%">
 
   [![release](https://img.shields.io/github/v/release/Neo2009/FreeeeeeeeeApi?display_name=tag&style=flat-square&color=0f5e4e&label=release)](https://github.com/Neo2009/FreeeeeeeeeApi/releases/latest)
   [![fnOS](https://img.shields.io/badge/fnOS-x86__64-17624f?style=flat-square)](#-quick-start)
@@ -11,7 +11,7 @@
 
 ---
 
-**FreeeeeeeeeApi** (Chinese name: **福瑞免费API**) is a personal fnOS distribution of [Our Free Model](https://github.com/Ebony-Vinyl/dsh-our-free-model). It puts the upstream free-model gateway on a 飞牛 NAS so laptops, phones and agents on the same LAN can share one **LAN Key**.
+**FreeeeeeeeeApi** (Chinese name: **福瑞免费API**) is a Docker app for fnOS: it puts the [Our Free Model](https://github.com/Ebony-Vinyl/dsh-our-free-model) free-model gateway on your 飞牛 NAS, so devices on your LAN get free AI tokens.
 
 This is an indie project with a silly name (one F, one r, nine e's) and a serious checklist: keys stay separate, the admin page stays on your LAN, and credentials stay on the NAS.
 
@@ -24,7 +24,7 @@ This is an indie project with a silly name (one F, one r, nine e's) and a seriou
 - **A cautious front door** — private sources only, Host allowlist, same-origin Origin/Referer checks and an 8-failure / 5-minute login throttle per source IP.
 - **Local data** — credentials, settings, usage and keys stay under `/data`; keys and settings survive restarts.
 
-**Not promised:** uptime, unlimited quota, permanent free models, or secrecy of prompts sent to public free pools. Free quota, model availability and privacy terms are decided upstream. The admin page is HTTP only; keep it on a trusted LAN and do not publish ports `18900` or `18901` to the internet.
+**Not promised:** uptime, unlimited quota, or secrecy of prompts sent to public free pools. Free quota, model availability and privacy terms are decided upstream. The admin page is HTTP only; keep it on a trusted LAN and do not publish ports `18900` or `18901` to the internet.
 
 ## 🚀 Quick start
 
@@ -75,16 +75,6 @@ Credential hygiene: upstream embedded a Google OAuth desktop-client secret in th
 - [Changelog](CHANGELOG.md)
 - [Deployment guide](deploy/fnos/README.md)
 - Brand source and screenshots: [docs/assets](docs/assets)
-
-## Verification status
-
-I have no physical x86_64 fnOS box, so this has been exercised in a Linux VM with real Docker (amd64 image under QEMU), a real browser UI test in Chrome, and a simulated FPK lifecycle (wizard variables → embedded image load → Compose → browser login). **Real fnOS App Center installation still needs confirmation on a real device.**
-
-- Verified: unit/regression tests, LAN admin security checks, container E2E, browser UI flow, FPK packaging.
-- Not yet verified on hardware: fnOS wizard rendering, desktop entry `type:url`, lifecycle script privileges, upgrade/uninstall behavior.
-- E2E uses a local OpenAI-compatible mock upstream; no real free-model call was made from the container.
-
-The full checklist is in [docs/fnos-release.md](docs/fnos-release.md).
 
 ## Credits and license
 

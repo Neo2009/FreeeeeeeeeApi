@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/banner.png" alt="福瑞免费API · FreeeeeeeeeApi" width="100%">
+  <img src="docs/assets/cover.png" alt="福瑞免费API · FreeeeeeeeeApi" width="100%">
   <br>
 
   [![release](https://img.shields.io/github/v/release/Neo2009/FreeeeeeeeeApi?display_name=tag&style=flat-square&color=0f5e4e&label=release)](https://github.com/Neo2009/FreeeeeeeeeApi/releases/latest)
@@ -16,7 +16,7 @@
 
 ## 这是啥？
 
-**福瑞免费API（FreeeeeeeeeApi）** 是一个给飞牛 fnOS 做的个人发行版：把 [Our Free Model](https://github.com/Ebony-Vinyl/dsh-our-free-model) 的免费模型网关装进飞牛，让局域网里的电脑、手机和 Agent 共用一把 **LAN Key**。
+**福瑞免费API（FreeeeeeeeeApi）** 是一个给飞牛 fnOS 做的docker软件：把 [Our Free Model](https://github.com/Ebony-Vinyl/dsh-our-free-model) 的免费模型网关装进飞牛NAS，让局域网里设备有免费的AI Token。
 
 装好后：
 
@@ -24,7 +24,7 @@
 - 在 **API 接入** 复制地址和共享 LAN Key；
 - 把地址填进 OpenAI SDK 的 `base_url`，就能列出模型、聊天、流式输出。
 
-模型来自上游的免费车道、账号渠道或你自己的 API Key。它**不生产模型，也不承诺永久免费**；它只是把钥匙递给你。🦊
+模型来自上游的免费车道、账号渠道或你自己的 API Key。它**不生产模型**，只是把钥匙递给你。🦊
 
 > 个人项目的边界：只在可信局域网里用。别把管理端口 `18900` 或 API 端口 `18901` 暴露到公网。
 
@@ -98,32 +98,13 @@ docker compose up -d --build
 - **免费 ≠ 无限，也不等于私密。** 额度、限流、模型去留由上游决定。公开免费池可能记录提示词，别往里面塞密码、密钥、身份证和商业机密。EAC 协付会转发完整请求，详见上游的[网络与隐私边界](docs/privacy-and-network.md)。
 - **不要在公网开端口。** 这是为家庭局域网设计的小工具，不是公网 SaaS。需要公网访问就自己套 VPN；HTTPS 反向代理目前没有适配管理面的同源检查。
 
-## 🧪 现在验证到哪一步
-
-我没有真实的 x86_64 飞牛设备，所以：
-
-- ✅ 已在本机跑过 Node 回归、真实 `linux/amd64` 镜像的容器 E2E、无头 Chrome 的浏览器 UI 测试，以及 FPK 生命周期模拟（安装向导变量 → 载入内嵌镜像 → Compose 启动 → 浏览器登录）。
-- ✅ FPK 用官方 `fnpack 1.3.4` 成功打包。
-- ⚠️ 还没在真实 fnOS 应用中心点过“安装”；桌面入口、向导渲染、生命周期脚本的运行身份需要上机确认。详细清单在 [docs/fnos-release.md](docs/fnos-release.md)。
-- ⚠️ E2E 用的是本机模拟上游，没有调用真实免费模型；模型可用性取决于你的网络和上游。
-
-<details>
-<summary>更细的验证记录与变更</summary>
-
-- [fnOS 发行说明、验收清单与已知限制](docs/fnos-release.md)
-- [CHANGELOG](CHANGELOG.md)
-- 测试入口：`node scripts/fnos-lan-admin-test.mjs`，以及上游回归的 `node scripts/standalone-lan-test.mjs`、`node scripts/standalone-management-test.mjs` 等。
-- 截图：[API 接入](docs/assets/screenshot-api.png)
-
-</details>
-
 ## 🛠 开发者备注
 
 这个仓库是 [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) v3.2.6 的 fork。个人维护，更新会跟上游慢慢来，不追 `main`。为了不把升级和持久化数据弄坏，**内部保留了一些 `OFM` / `our-free-model` / `ofm-*` 标识**（例如 `OFM_HOME`、`OFM_INITIAL_MANAGEMENT_KEY`、MCP 工具名、设置路径）；你看到的品牌、FPK 应用名、容器、镜像和文档已经换成 `FreeeeeeeeeApi` / 福瑞免费API。
 
 - 飞牛部署改动：[deploy/fnos](deploy/fnos) · [Dockerfile](deploy/fnos/Dockerfile) · [FPK 构建脚本](deploy/fnos/build-fpk.sh)
 - 局域网管理校验：[src/trust.js](src/trust.js) · [packages/standalone/remote-admin.mjs](packages/standalone/remote-admin.mjs)
-- 前端品牌：`packages/standalone/frontend/i18n.mjs`、`app.tsx`、`components/shell.tsx`；图标和 banner 的源文件在 [docs/assets](docs/assets)
+- 前端品牌：`packages/standalone/frontend/i18n.mjs`、`app.tsx`、`components/shell.tsx`；图标和封面图在 [docs/assets](docs/assets)
 - 上游的 DSH 插件、账号渠道、本地模型工作台等代码基本保持原样；这个发行版的验收重点是独立 fnOS 网关。
 - 凭据卫生：上游的 Gemini 登录默认值里内嵌了一个 Google OAuth 客户端 secret。这个 fork 不带上它——需要 Gemini 账号渠道时，请设置 `CMDC_PAK_GOOGLE_CLIENT_SECRET`（必要时同时设置 `CMDC_PAK_GOOGLE_CLIENT_ID`）。Windows 专用的 `vendor/magpie/bin/magpie-win32-x64.exe` 也从 Linux / fnOS 分支移除了。
 

@@ -25,7 +25,7 @@ FPK 应用名 / 容器名 / 镜像名统一为 `freeeeeeeeeapi`，桌面显示 *
 - **安装密码**：`FAPI_ADMIN_PASSWORD` 写入 `OFM_INITIAL_MANAGEMENT_KEY`，只在数据卷还没有 `managementKey` 时生效。
 - **管理面防线**：仅私有来源 IP、允许的 Host、同源 Origin/Referer；登录失败 8 次后该来源 IP 锁定 5 分钟；局域网来源不能打开本机取令牌终端。
 - **重启持久化**：LAN Key、`forwardKey`、管理密钥、LAN 开关在数据目录里；`--lan-default` 只在首次生效，不覆盖用户保存的关闭选择。
-- **品牌**：新名字、小狐狸图标、banner、登录页、侧栏、页脚和文档；独立界面隐藏了上游每日赞助弹窗、赞助菜单与反馈入口。
+- **品牌**：新名字、小狐狸图标、封面图、登录页、侧栏、页脚和文档；独立界面隐藏了上游每日赞助弹窗、赞助菜单与反馈入口。
 - **离线安装**：FPK 带镜像；安装回调 `docker load` 并检查镜像，`pull_policy: never` 不访问镜像仓库。
 - **构建器**：`deploy/fnos/build-fpk.sh`，支持 Docker 构建，也可以用 `FAPI_IMAGE_TAR` 复用已导出的镜像。
 
